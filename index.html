@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <script>if(/[?&]reset=/.test(location.search))location.replace('app.html'+location.search)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Work — Skilled Trades &amp; Local Talent Across Nigeria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #060911;
+            color: #f8fafc;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .glass-panel-hover {
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 14px 36px -12px rgba(37, 99, 235, 0.32);
+            transform: translateY(-2px);
+        }
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #bfdbfe 52%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg-subtle {
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        input[type="range"].cyber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            outline: none;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #060911;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+        @keyframes driftSlow {
+            0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+            100% { transform: translate3d(4%, 3%, 0) scale(1.12); }
+        }
+        @keyframes scanSweep {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(220%); }
+        }
+        .status-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+        .motion-orb-a { animation: driftSlow 14s ease-in-out infinite alternate; }
+        .motion-orb-b { animation: driftSlow 19s ease-in-out infinite alternate-reverse; }
+        .motion-scanline {
+            background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.08) 50%, transparent 100%);
+            animation: scanSweep 8s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .status-dot, .motion-orb-a, .motion-orb-b, .motion-scanline { animation: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-600/40 selection:text-white">
+
+    <div id="route-toast" class="fixed bottom-5 right-5 z-[100] hidden glass-panel rounded-xl px-4 py-3 border border-cyan-400/40 shadow-2xl max-w-sm">
+        <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 status-dot shrink-0"></span>
+            <p id="route-toast-text" class="text-xs font-mono text-slate-200"></p>
+        </div>
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/80 bg-[#060911]/80 backdrop-blur-xl">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-600/25">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-white leading-none">Go-Work</span>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-cyan-300/90 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot"></span>
+                        Trades Network &bull; Abuja &bull; Lagos &bull; Nationwide
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#marketplace" class="hover:text-cyan-300 transition-colors">Trades</a>
+                <a href="#architecture" class="hover:text-cyan-300 transition-colors">How It Works</a>
+                <a href="#security" class="hover:text-cyan-300 transition-colors">Trust &amp; Safety</a>
+                <a href="#how-it-works" class="hover:text-cyan-300 transition-colors">Rates</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="app.html#login"
+                   class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-white border border-slate-700/80 hover:border-slate-500 rounded-lg transition-all">
+                    Log In
+                </a>
+                <a href="app.html#register"
+                   class="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-lg shadow-blue-600/30 transition-all">
+                    Join Network
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-[#060911]/95 px-5 py-4 space-y-2 text-sm font-medium text-slate-300">
+            <a href="#marketplace" class="block py-2 hover:text-cyan-300">Trades</a>
+            <a href="#architecture" class="block py-2 hover:text-cyan-300">How It Works</a>
+            <a href="#security" class="block py-2 hover:text-cyan-300">Trust &amp; Safety</a>
+            <a href="#how-it-works" class="block py-2 hover:text-cyan-300">Rates</a>
+        </div>
+    </header>
+
+    <!-- HERO WITH FULL-BLEED MOTION PICTURE -->
+    <section id="top" class="relative min-h-screen w-full flex items-center pt-20 pb-16 overflow-hidden">
+        <!-- Animated Motion Picture Layer -->
+        <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <canvas id="motion-bg" class="w-full h-full block opacity-90"></canvas>
+            <div class="motion-orb-a absolute -top-28 left-[12%] w-[640px] h-[640px] rounded-full bg-blue-600/20 blur-[130px]"></div>
+            <div class="motion-orb-b absolute -bottom-32 right-[8%] w-[680px] h-[680px] rounded-full bg-cyan-500/15 blur-[140px]"></div>
+            <div class="motion-scanline absolute inset-x-0 top-0 h-48"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14">
+            <div class="grid lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-cyan-500/30 text-xs font-mono text-cyan-300">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 status-dot"></span>
+                        <span>Plumbing &bull; Carpentry &bull; Electrical &bull; Welding &bull; AC/HVAC &bull; Rates in ₦/hr</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.05] hero-gradient-text">
+                        Book Reliable Tradespeople Across Nigeria
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+                        Find plumbers, carpenters, electricians, welders, masons, and generator technicians with clear
+                        <span class="font-mono text-cyan-300">₦/hr</span> rates—no middleman runaround.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-1">
+                        <a href="app.html#register-client"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-base shadow-xl shadow-blue-600/30 transition-all">
+                            Hire a Tradesperson
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="app.html#register-worker"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl glass-panel hover:border-cyan-400/50 text-slate-100 font-semibold text-base transition-all">
+                            Register as a Worker
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FLOATING GLOBE -->
+                <div class="lg:col-span-5 min-w-0 flex flex-col items-center">
+                    <canvas id="world-globe" class="w-full h-[380px] sm:h-[500px] xl:h-[580px] block cursor-grab" style="touch-action:pan-y" role="img" aria-label="Floating globe highlighting Nigerian cities. Drag sideways to turn it."></canvas>
+                    <input id="globe-q" maxlength="40" autocomplete="off" enterkeyhint="search" aria-label="Search the globe by city or trade" placeholder="Search a city or trade"
+                           class="w-64 max-w-full rounded-full bg-white/5 border border-cyan-400/30 px-5 py-2.5 text-center text-base text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300">
+                    <span id="globe-badge" class="sr-only" aria-live="polite">All trades</span>
+                    <p id="api-line" class="sr-only" aria-live="polite">Connecting…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE TRADES DIRECTORY -->
+    <section id="marketplace" class="relative w-full py-24 border-t border-slate-800/80 grid-bg-subtle">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">Live Directory Preview</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Available Artisans &amp; Technicians</h2>
+                    <p class="text-slate-400 mt-2 max-w-3xl text-sm sm:text-base">
+                        Filter by trade or maximum Naira hourly rate. Live profiles from your backend load automatically when available.
+                    </p>
+                </div>
+                <a href="app.html#login" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 shrink-0">
+                    Open Full Directory
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 sm:p-6 mb-8 grid md:grid-cols-12 gap-5 items-center">
+                <div class="md:col-span-6">
+                    <label for="skill-search" class="block text-xs font-mono text-slate-400 mb-2">SEARCH TRADE OR SERVICE</label>
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                        </svg>
+                        <input id="skill-search" type="text" placeholder="e.g. Plumbing, Carpentry, Wiring, Welding, AC Repair..."
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#060911]/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div class="md:col-span-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="rate-slider" class="text-xs font-mono text-slate-400">MAX HOURLY RATE</label>
+                        <span id="rate-display" class="text-xs font-mono font-semibold text-emerald-400">Any rate</span>
+                    </div>
+                    <input id="rate-slider" type="range" min="3000" max="25000" step="500" value="25000" class="w-full cyber-slider">
+                </div>
+                <div class="md:col-span-2 flex md:justify-end">
+                    <button id="reset-filters-btn" class="w-full md:w-auto px-5 py-2.5 rounded-xl border border-slate-700 hover:border-slate-500 text-xs font-mono text-slate-300 hover:text-white transition-colors">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="talent-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+            <p id="talent-empty" class="hidden text-center text-slate-400 font-mono text-sm py-12 glass-panel rounded-2xl">
+                No workers match that trade or ₦/hr ceiling. Reset filters to see everyone.
+            </p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS & TRUST -->
+    <section id="architecture" class="w-full py-24 border-t border-slate-800/80">
+        <div id="security" class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14">
+            <div class="max-w-3xl mb-12">
+                <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">Platform Standards</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Built for Everyday Jobs</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">Verified Accounts</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">JWT-authenticated sessions and email password recovery keep every worker and client account protected.</p>
+                </div>
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">Upfront ₦/hr Rates</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Compare hourly rates in Naira before you even request a site visit or repair quote.</p>
+                </div>
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">Trade &amp; Skill Search</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Filter immediately by exact trade—pipefitting, furniture making, inverter wiring, masonry, or welding.</p>
+                </div>
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">Owner-Controlled Profiles</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Workers manage their own bio, skills, rates, and permanent account deletion anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DUAL TRACK -->
+    <section id="how-it-works" class="w-full py-24 border-t border-slate-800/80">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">Workflow</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Simple for Homes, Estates &amp; Artisans</h2>
+                </div>
+                <div class="inline-flex p-1.5 rounded-xl glass-panel border border-slate-700/80 self-start">
+                    <button id="toggle-clients" onclick="switchTrack('clients')"
+                            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30">
+                        Hiring (Clients)
+                    </button>
+                    <button id="toggle-freelancers" onclick="switchTrack('freelancers')"
+                            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+                        Working (Trades)
+                    </button>
+                </div>
+            </div>
+
+            <div id="track-clients" class="grid md:grid-cols-3 gap-6">
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-blue-500">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">01 / SIGN UP</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">Create a Client Account</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Open the app and register as a client in seconds.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyan-400">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">02 / FILTER</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">Match Trade &amp; Budget</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Narrow down plumbers, carpenters, or electricians within your ₦/hr ceiling.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">03 / SHORTLIST</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">Review Experience</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Inspect bios and past trade focus before booking.</p>
+                </div>
+            </div>
+
+            <div id="track-freelancers" class="hidden grid md:grid-cols-3 gap-6">
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyan-400">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">01 / JOIN</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">Create a Worker Account</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Sign up as a freelancer to unlock your profile dashboard.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-blue-500">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">02 / PUBLISH</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">List Your Trade &amp; Rate</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Add your name, specialty, skills, bio, and hourly Naira rate.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400">
+                    <span class="font-mono text-xs text-cyan-400 font-semibold">03 / GET FOUND</span>
+                    <h3 class="text-lg font-bold text-white mt-2 mb-2">Appear in Search</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Stay visible whenever homeowners or facility managers filter your trade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-20 px-5 sm:px-8 xl:px-14">
+        <div class="w-full max-w-[1680px] mx-auto rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden border border-blue-500/40 bg-gradient-to-br from-blue-950/90 via-slate-900 to-indigo-950/90">
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Ready to hire or list your trade?
+            </h2>
+            <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
+                Jump straight into Go-Work to browse artisans or publish your profile.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                <a href="app.html#register" class="px-8 py-4 rounded-xl bg-white text-[#060911] hover:bg-cyan-50 font-bold text-sm sm:text-base transition-all">
+                    Launch Go-Work App
+                </a>
+                <a href="app.html#login" class="px-8 py-4 rounded-xl border border-slate-500/60 hover:border-cyan-400 text-white font-semibold text-sm sm:text-base transition-all">
+                    Log In
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="w-full border-t border-slate-800/80 bg-[#04060b] py-10">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 xl:px-14 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="text-lg font-extrabold text-white tracking-tight">Go-Work</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot"></span>
+                    Made in Nigeria
+                </span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-slate-400">
+                <a href="#marketplace" class="hover:text-white transition-colors">Trades</a>
+                <a href="#architecture" class="hover:text-white transition-colors">How It Works</a>
+                <a href="#security" class="hover:text-white transition-colors">Trust &amp; Safety</a>
+                <a href="app.html#login" class="hover:text-white transition-colors">Log In</a>
+                <a href="app.html#register" class="hover:text-white transition-colors">Join Network</a>
+            </div>
+            <p class="text-xs text-slate-500 font-mono">&copy; 2026 Go-Work Nigeria.</p>
+        </div>
+    </footer>
+
+    <script>
+        const API = 'https://gowork-backend-jb8p.onrender.com/api';
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        let TALENT = null;
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        let toastTimer = null;
+        function showRouteToast(message) {
+            const toast = document.getElementById('route-toast');
+            const text = document.getElementById('route-toast-text');
+            if (!toast || !text) return;
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function switchTrack(track) {
+            const isClients = track === 'clients';
+            document.getElementById('track-clients').classList.toggle('hidden', !isClients);
+            document.getElementById('track-freelancers').classList.toggle('hidden', isClients);
+            document.getElementById('toggle-clients').className = isClients
+                ? 'px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30'
+                : 'px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+            document.getElementById('toggle-freelancers').className = !isClients
+                ? 'px-5 py-2.5 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30'
+                : 'px-5 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+        }
+
+        const skillSearch = document.getElementById('skill-search');
+        const rateSlider = document.getElementById('rate-slider');
+        const rateDisplay = document.getElementById('rate-display');
+        const talentGrid = document.getElementById('talent-grid');
+        const talentEmpty = document.getElementById('talent-empty');
+        const resetBtn = document.getElementById('reset-filters-btn');
+
+        const FALLBACK_TALENT = [
+            { name: 'Sadiq Abdullahi', title: 'Master Plumber & Pipefitter', rate: 6500, skills: ['Plumbing', 'PPR Piping', 'Drainage'], bio: 'Borehole lines, bathroom fittings, and leak diagnostics across Abuja.' },
+            { name: 'Gbenga Ajayi', title: 'Cabinetmaker & Carpenter', rate: 7500, skills: ['Carpentry', 'Wardrobes', 'Roofing'], bio: 'Custom doors, kitchen units, and timber framing in Lagos.' },
+            { name: 'Ngozi Eze', title: 'Licensed Electrician', rate: 9000, skills: ['Electrical', 'Inverters', 'Rewiring'], bio: 'Distribution boards, solar/inverter changeovers, and fault tracing.' },
+            { name: 'Haruna Danjuma', title: 'Welder & Metal Fabricator', rate: 8000, skills: ['Welding', 'Gates', 'Burglar Proof'], bio: 'Heavy steel gates, railings, and structural fabrication.' },
+            { name: 'Kelechi Nwosu', title: 'AC & Refrigeration Technician', rate: 7000, skills: ['HVAC', 'Split AC', 'Gas Refill'], bio: 'Commercial and residential cooling installation and servicing.' },
+            { name: 'Yusuf Garba', title: 'Mason & Tiler', rate: 6000, skills: ['Masonry', 'Tiling', 'Plastering'], bio: 'Floor/wall tiling, blockwork, and exterior rendering.' },
+            { name: 'Femi Balogun', title: 'Interior & Exterior Painter', rate: 5500, skills: ['Painting', 'Screeding', 'Textured Coat'], bio: 'Surface prep, POP finishing, and weatherproof coatings.' },
+            { name: 'Emeka Obi', title: 'Generator Mechanic', rate: 8500, skills: ['Generators', 'Alternators', 'Diagnostics'], bio: 'Diesel and petrol genset servicing, AVR repairs, and tune-ups.' }
+        ];
+
+        function renderTalent() {
+            const q = skillSearch.value.trim().toLowerCase();
+            const maxRate = Number(rateSlider.value);
+            const sliderMax = Number(rateSlider.max);
+            rateDisplay.textContent = maxRate >= sliderMax ? 'Any rate' : `Up to ₦${maxRate.toLocaleString()}/hr`;
+
+            const list = Array.isArray(TALENT) ? TALENT : FALLBACK_TALENT;
+            const filtered = list.filter(w => {
+                const rate = Number(w.rate) || 0;
+                const matchesRate = maxRate >= sliderMax || rate <= maxRate;
+                const hay = `${w.name || ''} ${w.title || ''} ${w.bio || ''} ${(w.skills || []).join(' ')}`.toLowerCase();
+                return matchesRate && (!q || hay.includes(q));
+            });
+
+            if (!filtered.length) {
+                talentGrid.innerHTML = '';
+                talentEmpty.classList.remove('hidden');
+                return;
+            }
+            talentEmpty.classList.add('hidden');
+            talentGrid.innerHTML = filtered.map(w => {
+                const skills = Array.isArray(w.skills) ? w.skills : [];
+                const queryParam = encodeURIComponent(q || skills[0] || '');
+                return `
+                    <article class="glass-panel glass-panel-hover rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-base font-bold text-white">${esc(w.name)}</h3>
+                                <span class="font-mono text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md shrink-0">
+                                    ₦${Number(w.rate || 0).toLocaleString()}/hr
+                                </span>
+                            </div>
+                            <p class="text-xs font-medium text-cyan-300 mt-1">${esc(w.title || 'Tradesperson')}</p>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-3">${esc(w.bio || 'Local Go-Work tradesperson.')}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${skills.slice(0, 4).map(s => `<span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300">${esc(s)}</span>`).join('')}
+                            </div>
+                            <a href="app.html?skill=${queryParam}#login" class="block text-center w-full py-2 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white text-xs font-semibold transition-colors">
+                                View in App
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        skillSearch.addEventListener('input', renderTalent);
+        rateSlider.addEventListener('input', renderTalent);
+        resetBtn.addEventListener('click', () => {
+            skillSearch.value = '';
+            rateSlider.value = rateSlider.max;
+            renderTalent();
+        });
+
+        async function loadLiveTalent() {
+            const apiLine = document.getElementById('api-line');
+            try {
+                const res = await fetch(`${API}/workers`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length) {
+                    TALENT = data;
+                    if (apiLine) apiLine.textContent = `GET /api/workers · ${data.length} live profiles`;
+                } else if (apiLine) {
+                    apiLine.textContent = `GET /api/workers · showing local trade preview`;
+                }
+            } catch {
+                if (apiLine) apiLine.textContent = `GET /api/workers · preview trade directory active`;
+            }
+            renderTalent();
+        }
+
+        // 1. Hero Motion Picture (moving wave bands + drifting signal particles)
+        (function initMotionPicture() {
+            const canvas = document.getElementById('motion-bg');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let particles = [];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = window.innerWidth;
+                const h = Math.max(document.getElementById('top')?.clientHeight || window.innerHeight, window.innerHeight);
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                canvas.style.height = h + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (!particles.length) {
+                    particles = Array.from({ length: 70 }, () => ({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.55,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        r: 1.2 + Math.random() * 2.2
+                    }));
+                }
+            }
+
+            function draw(t) {
+                const w = window.innerWidth;
+                const h = canvas.clientHeight || window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+
+                // Animated telemetry waves
+                for (let band = 0; band < 3; band++) {
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x += 24) {
+                        const y = h * (0.32 + band * 0.18)
+                            + Math.sin(x * 0.0045 + t * 0.0012 + band * 1.7) * 38
+                            + Math.cos(x * 0.009 - t * 0.0008) * 16;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = band === 1 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(37, 99, 235, 0.14)';
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
+                // Drifting particles
+                for (const p of particles) {
+                    if (!reduced) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.x < 0) p.x = w;
+                        if (p.x > w) p.x = 0;
+                        if (p.y < 0) p.y = h;
+                        if (p.y > h) p.y = 0;
+                    }
+                    ctx.fillStyle = 'rgba(147, 197, 253, 0.45)';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if (!reduced) requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            resize();
+            draw(0);
+        })();
+
+        // 2. Reactive world globe (plain canvas, no libraries)
+        (function initGlobe() {
+            const canvas = document.getElementById('world-globe');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const input = document.getElementById('globe-q');
+            const badge = document.getElementById('globe-badge');
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const RAD = Math.PI / 180;
+
+            // Simplified coastlines as [longitude, latitude]
+            const LAND = [
+                // Africa
+                [[-17,15],[-17,21],[-10,30],[-6,36],[10,37],[11,33],[20,31],[32,31],[35,28],[39,18],[43,12],[51,12],[49,5],[40,-3],[40,-15],[35,-20],[33,-26],[27,-34],[18,-35],[12,-17],[13,-6],[9,-1],[9,4],[4,6],[-8,4],[-13,9]],
+                // Europe and Asia
+                [[-9,37],[-9,43],[-1,44],[-5,48],[4,52],[8,57],[12,54],[22,55],[30,60],[22,60],[18,56],[11,59],[5,59],[5,62],[15,69],[28,71],[45,68],[70,73],[105,77],[140,73],[180,69],[180,65],[163,60],[156,51],[155,59],[135,55],[140,48],[129,35],[122,39],[122,30],[110,20],[106,9],[100,13],[104,1],[98,8],[94,17],[89,22],[80,15],[77,8],[72,20],[66,25],[57,25],[52,16],[43,13],[35,28],[36,36],[27,37],[23,37],[19,42],[13,45],[18,40],[16,38],[9,44],[3,43],[-2,37]],
+                // North America
+                [[-168,66],[-156,71],[-125,70],[-95,69],[-82,73],[-62,60],[-56,52],[-66,45],[-75,35],[-81,31],[-80,25],[-84,30],[-97,28],[-97,21],[-87,21],[-83,10],[-78,8],[-95,16],[-106,23],[-117,32],[-124,40],[-124,48],[-135,58],[-152,60],[-165,55]],
+                // South America
+                [[-78,8],[-72,12],[-60,10],[-50,0],[-35,-6],[-40,-22],[-48,-28],[-58,-38],[-65,-42],[-69,-55],[-74,-50],[-71,-30],[-70,-18],[-81,-5]],
+                // Greenland, Australia, Britain, Madagascar
+                [[-55,60],[-43,60],[-20,70],[-20,82],[-60,82],[-72,78],[-55,70]],
+                [[114,-22],[130,-12],[137,-12],[142,-11],[146,-19],[153,-28],[150,-37],[140,-38],[131,-31],[115,-35]],
+                [[-5,50],[1,51],[2,53],[-2,57],[-5,58],[-5,54]],
+                [[43,-25],[44,-17],[49,-12],[50,-16],[47,-25]]
+            ];
+            const NIGERIA = [[2.7,6.4],[3.6,11.7],[5,13.9],[13.6,13.7],[14.6,11.5],[11,6.8],[8.6,4.8],[6,4.3],[4.5,6.3]];
+            const CITIES = {
+                Abuja: [7.49, 9.07], Lagos: [3.38, 6.52], Kano: [8.52, 12.0], Kaduna: [7.44, 10.52],
+                Ibadan: [3.9, 7.38], 'Port Harcourt': [7.03, 4.82], Enugu: [7.5, 6.46], Maiduguri: [13.15, 11.83]
+            };
+
+            const inside = (lon, lat, poly) => {
+                let hit = false;
+                for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+                    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) hit = !hit;
+                }
+                return hit;
+            };
+
+            // Evenly spread dots over land; a denser patch for Nigeria
+            const dots = [];
+            const N = 9000, golden = 180 * (3 - Math.sqrt(5));
+            for (let i = 0; i < N; i++) {
+                const lat = Math.asin(1 - 2 * (i + 0.5) / N) / RAD;
+                const lon = ((i * golden) % 360) - 180;
+                if (!inside(lon, lat, NIGERIA) && LAND.some(p => inside(lon, lat, p))) dots.push({ lon, lat, ng: false });
+            }
+            for (let lat = 4.4; lat < 14; lat += 0.85)
+                for (let lon = 2.8; lon < 14.6; lon += 0.85)
+                    if (inside(lon, lat, NIGERIA)) dots.push({ lon, lat, ng: true });
+
+            let w = 0, h = 0, R = 0;
+            let rotLon = 8, rotLat = 12;       // point facing the viewer
+            let target = null, selected = null, pulse = 0, drag = null, idleAt = 0;
+            let visible = true, frame = 0;
+
+            function project(lon, lat) {
+                const l = (lon - rotLon) * RAD, p = lat * RAD, p0 = rotLat * RAD;
+                const z = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
+                return {
+                    x: w / 2 + R * Math.cos(p) * Math.sin(l),
+                    y: h / 2 - R * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)),
+                    z
+                };
+            }
+
+            function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+
+            function line(points) {
+                ctx.beginPath();
+                let pen = false;
+                for (const [lon, lat] of points) {
+                    const q = project(lon, lat);
+                    if (q.z <= 0) { pen = false; continue; }
+                    pen ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+                    pen = true;
+                }
+                ctx.stroke();
+            }
+
+            const grid = [];
+            for (let lon = -180; lon < 180; lon += 30) grid.push(Array.from({ length: 33 }, (_, i) => [lon, -80 + i * 5]));
+            for (let lat = -60; lat <= 60; lat += 30) grid.push(Array.from({ length: 73 }, (_, i) => [-180 + i * 5, lat]));
+
+            const stars = Array.from({ length: 60 }, () => {
+                const a = Math.random() * Math.PI * 2;
+                return { a, d: 1.12 + Math.random() * 0.25, s: 0.4 + Math.random() * 1.1, f: Math.random() * 6 };
+            });
+            const RINGS = [
+                { r: 1.3, squash: 0.28, tilt: -0.38, speed: 0.0007, color: '56,189,248' },
+                { r: 1.22, squash: 0.42, tilt: 0.62, speed: -0.0005, color: '52,211,153' }
+            ];
+
+            // Each ring is drawn twice: its far half behind the globe, its near half in front
+            function orbits(t, front) {
+                for (const o of RINGS) {
+                    ctx.save();
+                    ctx.translate(w / 2, h / 2);
+                    ctx.rotate(o.tilt);
+                    ctx.strokeStyle = `rgba(${o.color},${front ? 0.5 : 0.16})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, R * o.r, R * o.r * o.squash, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+                    ctx.stroke();
+                    for (let i = 0; i < 18; i++) {   // satellite with a fading tail
+                        const a = t * o.speed - i * 0.035 * Math.sign(o.speed);
+                        if ((Math.sin(a) > 0) !== front) continue;
+                        ctx.fillStyle = `rgba(${o.color},${1 - i / 18})`;
+                        circle(Math.cos(a) * R * o.r, Math.sin(a) * R * o.r * o.squash, 3.2 * (1 - i / 24));
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            // Glowing arcs from Abuja to the other cities, lifted off the surface
+            function arcs(t) {
+                const a = project(...CITIES.Abuja);
+                if (a.z <= 0) return;
+                Object.entries(CITIES).slice(1).forEach(([name, pos], i) => {
+                    const b = project(...pos);
+                    if (b.z <= 0) return;
+                    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+                    const lift = 1.12 + Math.hypot(b.x - a.x, b.y - a.y) / R;
+                    const cx = w / 2 + (mx - w / 2) * lift, cy = h / 2 + (my - h / 2) * lift - 14;
+                    ctx.strokeStyle = name === selected ? '#fbbf24' : 'rgba(103,232,249,0.55)';
+                    ctx.lineWidth = name === selected ? 2 : 1;
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(cx, cy, b.x, b.y); ctx.stroke();
+                    const k = reduced ? 0.5 : (t / 1800 + i / 7) % 1, m = 1 - k;
+                    ctx.fillStyle = '#ffffff';
+                    circle(m * m * a.x + 2 * m * k * cx + k * k * b.x, m * m * a.y + 2 * m * k * cy + k * k * b.y, 1.8);
+                    ctx.fill();
+                });
+            }
+
+            function render(t) {
+                ctx.clearRect(0, 0, w, h);
+                for (const st of stars) {
+                    ctx.fillStyle = `rgba(191,219,254,${reduced ? 0.4 : 0.25 + 0.35 * Math.sin(t * 0.002 + st.f)})`;
+                    circle(w / 2 + Math.cos(st.a) * R * st.d, h / 2 + Math.sin(st.a) * R * st.d, st.s); ctx.fill();
+                }
+                const halo = ctx.createRadialGradient(w / 2, h / 2, R * 0.9, w / 2, h / 2, R * 1.35);
+                halo.addColorStop(0, 'rgba(56,189,248,0.42)');
+                halo.addColorStop(0.3, 'rgba(37,99,235,0.16)');
+                halo.addColorStop(1, 'rgba(37,99,235,0)');
+                ctx.fillStyle = halo; circle(w / 2, h / 2, R * 1.35); ctx.fill();
+                orbits(t, false);
+                const glow = ctx.createRadialGradient(w / 2 - R * 0.3, h / 2 - R * 0.3, R * 0.1, w / 2, h / 2, R);
+                glow.addColorStop(0, '#1d4680');
+                glow.addColorStop(0.85, '#0a1428');
+                glow.addColorStop(1, '#10305c');
+                ctx.fillStyle = glow; circle(w / 2, h / 2, R); ctx.fill();
+                ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1; circle(w / 2, h / 2, R); ctx.stroke();
+                ctx.strokeStyle = 'rgba(96,165,250,0.13)'; grid.forEach(line);
+
+                for (const d of dots) {
+                    const q = project(d.lon, d.lat);
+                    if (q.z <= 0) continue;
+                    ctx.fillStyle = d.ng ? `rgba(52,211,153,${0.5 + q.z * 0.5})` : `rgba(148,197,253,${0.15 + q.z * 0.55})`;
+                    circle(q.x, q.y, (d.ng ? 1.8 : 1.3) * (0.6 + q.z * 0.4)); ctx.fill();
+                }
+
+                arcs(t);
+                const home = project(...CITIES.Abuja);
+                ctx.font = '600 11px Inter, sans-serif';
+                for (const [name, pos] of Object.entries(CITIES)) {
+                    const q = project(...pos);
+                    if (q.z <= 0) continue;
+                    const active = name === selected;
+                    ctx.fillStyle = active ? '#fbbf24' : '#ffffff';
+                    circle(q.x, q.y, active ? 4.5 : 2.4); ctx.fill();
+                    if (active || (!selected && (name === 'Abuja' || name === 'Lagos'))) {
+                        ctx.textAlign = name === 'Lagos' ? 'right' : 'left';
+                        ctx.fillText(name, q.x + (name === 'Lagos' ? -8 : 8), q.y - 6);
+                    }
+                }
+                if (home.z > 0) {
+                    const k = reduced ? 0.4 : (t % 2200) / 2200;
+                    ctx.strokeStyle = `rgba(56,189,248,${1 - k})`;
+                    circle(home.x, home.y, 6 + k * 22); ctx.stroke();
+                    if (pulse > 0) {
+                        ctx.strokeStyle = `rgba(251,191,36,${pulse})`;
+                        ctx.lineWidth = 2;
+                        circle(home.x, home.y, (1 - pulse) * R); ctx.stroke();
+                    }
+                }
+                orbits(t, true);
+            }
+
+            function tick(t) {
+                frame = 0;
+                if (target) {
+                    const dLon = ((target[0] - rotLon + 540) % 360) - 180;
+                    const step = reduced ? 1 : 0.09;
+                    rotLon += dLon * step;
+                    rotLat += (target[1] - rotLat) * step;
+                    if (Math.abs(dLon) < 0.2 && Math.abs(target[1] - rotLat) < 0.2) target = null;
+                } else if (!drag && !reduced && !selected && t > idleAt) {
+                    rotLon += 0.12;
+                }
+                pulse = Math.max(0, pulse - 0.014);
+                canvas.style.transform = reduced || drag ? '' : `translateY(${Math.sin(t / 1100) * 9}px)`;
+                render(t);
+                if (visible && (!reduced || target || pulse > 0)) wake();
+            }
+            function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = canvas.clientWidth || 360;
+                h = canvas.clientHeight || 360;
+                R = Math.min(w, h) * 0.36;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                render(performance.now());
+                wake();
+            }
+
+            canvas.addEventListener('pointerdown', e => {
+                drag = { x: e.clientX, y: e.clientY, moved: 0 };
+                target = null; selected = null;
+                canvas.setPointerCapture(e.pointerId);
+            });
+            canvas.addEventListener('pointermove', e => {
+                if (!drag) return;
+                const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                rotLon -= dx * 0.4;
+                rotLat = Math.max(-60, Math.min(60, rotLat + dy * 0.3));
+                drag = { x: e.clientX, y: e.clientY, moved: drag.moved + Math.abs(dx) + Math.abs(dy) };
+                wake();
+            });
+            const release = () => {
+                if (!drag) return;
+                if (drag.moved < 6) { pulse = 1; target = [...CITIES.Abuja]; }
+                drag = null;
+                idleAt = performance.now() + 2500;
+                wake();
+            };
+            canvas.addEventListener('pointerup', release);
+            canvas.addEventListener('pointercancel', release);
+
+            input.addEventListener('keydown', e => {
+                if (e.key !== 'Enter') return;
+                const q = input.value.trim();
+                const city = Object.keys(CITIES).find(c => q && c.toLowerCase() === q.toLowerCase());
+                selected = city || null;
+                target = [...CITIES[city || 'Abuja']];
+                pulse = 1;
+                idleAt = performance.now() + 4000;
+                badge.textContent = q ? q.toUpperCase() : 'ALL TRADES';
+                skillSearch.value = city ? '' : q;   // cities move the globe, trades filter the list
+                renderTalent();
+                if (q) showRouteToast(city ? `Showing ${city}` : `Filtered trades by "${q}"`);
+                input.blur();
+                wake();
+            });
+
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                if (visible) wake();
+            }).observe(canvas);
+            window.addEventListener('resize', resize, { passive: true });
+            resize();
+        })();
+
+        renderTalent();
+        loadLiveTalent();
+    </script>
+</body>
+</html>
